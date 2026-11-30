@@ -1,5 +1,5 @@
 """
-SAKJI AI - Configuration Settings
+MyAgent - Configuration Settings
 Loads from environment variables / .env file
 """
 import os
@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 class Settings(BaseSettings):
     # App
-    app_name: str = "SAKJI AI"
+    app_name: str = "MyAgent"
     app_version: str = "1.0.0"
     debug: bool = Field(default=False, env="DEBUG")
 

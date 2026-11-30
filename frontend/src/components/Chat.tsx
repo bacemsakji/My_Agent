@@ -243,7 +243,7 @@ export default function Chat({ messages, isStreaming, onSend, onStop, onScreensh
             </div>
 
             <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white mb-2">
-              SAKJI AI
+              MyAgent
             </h1>
             <p className="text-zinc-400 text-xs sm:text-sm max-w-sm mb-8 leading-relaxed">
               Autonomous computer assistant. Control files, windows, and terminal actions securely.
@@ -307,7 +307,7 @@ export default function Chat({ messages, isStreaming, onSend, onStop, onScreensh
                   bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
                 }, 300);
               }}
-              placeholder="Message SAKJI AI..."
+              placeholder="Message MyAgent..."
               rows={1}
               className="flex-1 min-w-0 bg-transparent resize-none text-zinc-100 placeholder-zinc-500 focus:outline-none py-1.5 px-1.5 max-h-36 text-base sm:text-sm leading-relaxed"
               disabled={isStreaming}

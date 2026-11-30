@@ -1,5 +1,5 @@
 """
-SAKJI AI - Database Repository
+MyAgent - Database Repository
 Provides high-level database operations.
 """
 from datetime import datetime

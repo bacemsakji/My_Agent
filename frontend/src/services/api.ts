@@ -1,4 +1,4 @@
-// API service layer for SAKJI AI backend
+// API service layer for MyAgent backend
 const API_BASE = import.meta.env.VITE_API_URL || (typeof window !== 'undefined' && window.location.origin.startsWith('http') ? window.location.origin : 'http://localhost:8888');
 
 // Token storage

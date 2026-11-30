@@ -1,5 +1,5 @@
 """
-SAKJI AI - Automated Tests
+MyAgent - Automated Tests
 Run from the sakji-ai directory: python tests/test_all.py
 """
 import asyncio
@@ -189,14 +189,14 @@ async def test_file_tools():
         dl = pathlib.Path.home() / "Downloads"
         test_file = str(dl / "sakji_ai_test.txt")
 
-        result = await create_file(test_file, "Hello from SAKJI AI tests!")
+        result = await create_file(test_file, "Hello from MyAgent tests!")
         ok = result.get("success", False)
         test_result("create_file", ok, result.get("message", result.get("error", ""))[:50])
         all_pass = all_pass and ok
 
         if ok:
             result = await read_file(test_file)
-            content_ok = "Hello from SAKJI AI" in result.get("content", "")
+            content_ok = "Hello from MyAgent" in result.get("content", "")
             test_result("read_file", content_ok)
             all_pass = all_pass and content_ok
 
@@ -258,8 +258,8 @@ async def test_terminal_tools():
         from tools.terminal import execute_command
 
         # Safe command
-        result = await execute_command('echo "Hello SAKJI AI"')
-        ok = result.get("success", False) and "Hello SAKJI AI" in result.get("stdout", "")
+        result = await execute_command('echo "Hello MyAgent"')
+        ok = result.get("success", False) and "Hello MyAgent" in result.get("stdout", "")
         test_result("execute_command (echo)", ok, result.get("stdout", "")[:30])
         all_pass = all_pass and ok
 
@@ -376,7 +376,7 @@ async def test_agent():
 # ─── Main ─────────────────────────────────────────────────────────────────────
 async def main():
     print("\n" + "="*50)
-    print("  SAKJI AI - Test Suite")
+    print("  MyAgent - Test Suite")
     print("="*50)
 
     results = []
@@ -402,7 +402,7 @@ async def main():
     print(f"\n  {passed}/{total} tests passed")
 
     if passed == total:
-        print("\n  🎉 All tests passed! SAKJI AI is ready.")
+        print("\n  🎉 All tests passed! MyAgent is ready.")
     elif passed >= total * 0.7:
         print("\n  ⚠️  Most tests passed. Check failures above.")
     else:

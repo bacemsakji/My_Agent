@@ -1,6 +1,6 @@
 {
-  "name": "SAKJI AI",
-  "short_name": "SAKJI AI",
+  "name": "MyAgent",
+  "short_name": "MyAgent",
   "description": "Your Personal AI Computer Assistant",
   "start_url": "/",
   "display": "standalone",

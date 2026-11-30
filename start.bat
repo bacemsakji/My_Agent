@@ -1,10 +1,10 @@
 @echo off
-title SAKJI AI - Starting...
+title MyAgent - Starting...
 color 0A
 
 echo.
 echo  ====================================================
-echo   SAKJI AI - Personal AI Computer Assistant
+echo   MyAgent - Personal AI Computer Assistant
 echo  ====================================================
 echo.
 
@@ -47,7 +47,7 @@ for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":8888" ^| findstr "LISTENING
 timeout /t 1 /nobreak >nul
 
 REM Start backend
-start "SAKJI AI Backend" /MIN cmd /c "cd /d %~dp0backend && python main.py > ..\logs\backend.log 2>&1"
+start "MyAgent Backend" /MIN cmd /c "cd /d %~dp0backend && python main.py > ..\logs\backend.log 2>&1"
 echo  [OK] Backend starting on http://localhost:8888
 
 REM Wait for backend
@@ -63,7 +63,7 @@ echo [4/5] Starting frontend...
 for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":5173" ^| findstr "LISTENING" 2^>nul') do (
     taskkill /F /PID %%a >nul 2>&1
 )
-start "SAKJI AI Frontend" /MIN cmd /c "cd /d %~dp0frontend && npm run dev > ..\logs\frontend.log 2>&1"
+start "MyAgent Frontend" /MIN cmd /c "cd /d %~dp0frontend && npm run dev > ..\logs\frontend.log 2>&1"
 echo  [OK] Frontend starting on http://localhost:5173
 timeout /t 3 /nobreak >nul
 
@@ -91,6 +91,6 @@ echo   Change in .env before remote use!
 echo.
 echo  ====================================================
 echo.
-echo  Press any key to open SAKJI AI in your browser...
+echo  Press any key to open MyAgent in your browser...
 pause >nul
 start "" "http://localhost:5173"

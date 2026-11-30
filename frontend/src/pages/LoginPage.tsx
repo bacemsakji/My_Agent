@@ -39,7 +39,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           <div className="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-indigo-400 shadow-xl mb-3.5">
             <Cpu className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-white">SAKJI AI</h1>
+          <h1 className="text-xl font-bold tracking-tight text-white">MyAgent</h1>
           <p className="text-xs text-zinc-400 mt-1">Autonomous Personal Computer Assistant</p>
         </div>
 

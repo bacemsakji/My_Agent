@@ -1,5 +1,5 @@
 """
-SAKJI AI - Authentication
+MyAgent - Authentication
 JWT-based session management.
 """
 from datetime import datetime, timedelta

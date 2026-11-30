@@ -1,5 +1,5 @@
 """
-SAKJI AI - Agent Engine
+MyAgent - Agent Engine
 Core AI engine: manages conversation, parses tool calls, executes tools,
 and streams responses. Optimized for small models like Qwen2.5:3b.
 """

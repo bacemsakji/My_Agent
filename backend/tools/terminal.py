@@ -1,5 +1,5 @@
 """
-SAKJI AI - Terminal Tools
+MyAgent - Terminal Tools
 Secure command execution with allowlist and audit logging.
 """
 import asyncio

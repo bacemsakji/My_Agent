@@ -63,8 +63,7 @@ export default function Sidebar({
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-zinc-100 text-sm tracking-tight">SAKJI</span>
-              <span className="text-[10px] font-mono px-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">AI</span>
+              <span className="font-semibold text-zinc-100 text-sm tracking-tight">MyAgent</span>
             </div>
             <div className="flex items-center gap-1.5 mt-0.5">
               <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-500'}`} />

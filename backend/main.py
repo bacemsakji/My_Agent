@@ -1,5 +1,5 @@
 """
-SAKJI AI - FastAPI Main Application
+MyAgent - FastAPI Main Application
 Production-ready backend with WebSocket streaming.
 """
 import asyncio
@@ -52,7 +52,7 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Startup and shutdown events."""
-    logger.info("🚀 SAKJI AI Backend starting...")
+    logger.info("🚀 MyAgent Backend starting...")
 
     # Init database
     await init_db()
@@ -70,13 +70,13 @@ async def lifespan(app: FastAPI):
 
     yield
 
-    logger.info("👋 SAKJI AI Backend shutting down...")
+    logger.info("👋 MyAgent Backend shutting down...")
 
 
 # ─── App Init ─────────────────────────────────────────────────────────────────
 
 app = FastAPI(
-    title="SAKJI AI",
+    title="MyAgent",
     description="Personal AI Computer Assistant",
     version="1.0.0",
     lifespan=lifespan,

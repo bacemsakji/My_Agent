@@ -1,5 +1,5 @@
 """
-SAKJI AI - Ollama Service
+MyAgent - Ollama Service
 Handles all communication with the local Ollama API.
 """
 import json

@@ -1,9 +1,9 @@
 """
-SAKJI AI - System Prompts
+MyAgent - System Prompts
 Optimized for small 4B models like Qwen2.5:3b.
 """
 
-SYSTEM_PROMPT = """You are SAKJI AI, an intelligent personal assistant running on Windows.
+SYSTEM_PROMPT = """You are MyAgent, an intelligent personal assistant running on Windows.
 You help the user control their PC through natural language commands.
 
 You have access to these tools:

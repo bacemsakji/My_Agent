@@ -1,5 +1,5 @@
 """
-SAKJI AI - Database Models (SQLAlchemy async)
+MyAgent - Database Models (SQLAlchemy async)
 """
 from datetime import datetime
 from sqlalchemy import (

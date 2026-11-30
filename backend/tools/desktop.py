@@ -1,5 +1,5 @@
 """
-SAKJI AI - Desktop Automation Tools
+MyAgent - Desktop Automation Tools
 Mouse, keyboard, window management via pyautogui and win32.
 """
 import logging

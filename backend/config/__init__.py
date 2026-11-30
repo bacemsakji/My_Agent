@@ -1,1 +1,1 @@
-# SAKJI AI - Config Init
+# MyAgent - Config Init

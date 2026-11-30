@@ -1,4 +1,4 @@
-# SAKJI AI
+# MyAgent
 
 A production-quality, local-first personal AI computer assistant. Control your Windows PC from your smartphone using natural language through a beautiful chat interface.
 
@@ -132,7 +132,7 @@ sakji-ai/
 
 ## 📱 Remote Access via Tailscale
 
-Access SAKJI AI from your smartphone securely:
+Access MyAgent from your smartphone securely:
 
 1. **Install Tailscale** on your Windows PC and phone ([tailscale.com](https://tailscale.com))
 2. **Login** to the same Tailscale account on both devices

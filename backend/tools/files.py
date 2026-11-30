@@ -1,5 +1,5 @@
 """
-SAKJI AI - File Management Tools
+MyAgent - File Management Tools
 Complete implementation with safety, backups, and diff support.
 """
 import os

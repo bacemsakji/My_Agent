@@ -1,5 +1,5 @@
 """
-SAKJI AI - Input Validator
+MyAgent - Input Validator
 Validates and sanitizes AI-generated tool arguments before execution.
 """
 import re

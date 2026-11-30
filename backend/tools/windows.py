@@ -1,5 +1,5 @@
 """
-SAKJI AI - Windows Control Tools
+MyAgent - Windows Control Tools
 Application management, process info, screenshots, system info.
 """
 import os

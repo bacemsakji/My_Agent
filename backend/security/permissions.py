@@ -1,5 +1,5 @@
 """
-SAKJI AI - Permission & Path Security
+MyAgent - Permission & Path Security
 """
 import os
 from pathlib import Path
