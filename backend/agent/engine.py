@@ -36,6 +36,7 @@ def _register_all_tools():
     from tools.windows import (
         open_application, close_application, list_processes,
         get_active_window, take_screenshot, get_system_info,
+        minimize_window, minimize_all_windows, restore_window,
     )
     from tools.terminal import execute_command, run_python_script
     from tools.desktop import (
@@ -56,6 +57,9 @@ def _register_all_tools():
 
     register_tool("open_application", open_application)
     register_tool("close_application", close_application)
+    register_tool("minimize_window", minimize_window)
+    register_tool("minimize_all_windows", minimize_all_windows)
+    register_tool("restore_window", restore_window)
     register_tool("list_processes", list_processes)
     register_tool("get_active_window", get_active_window)
     register_tool("take_screenshot", take_screenshot)

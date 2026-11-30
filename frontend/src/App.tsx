@@ -36,6 +36,7 @@ function AppContent() {
   const [isStreaming, setIsStreaming] = useState(false);
   const [emergencyActive, setEmergencyActive] = useState(false);
   const [viewportHeight, setViewportHeight] = useState<string>('100dvh');
+  const [viewportTop, setViewportTop] = useState<string>('0px');
   const stopRef = useRef(false);
 
   // Handle iOS virtual keyboard resize
@@ -45,6 +46,7 @@ function AppContent() {
 
     const handleResize = () => {
       setViewportHeight(`${vv.height}px`);
+      setViewportTop(`${vv.offsetTop}px`);
       window.scrollTo(0, 0);
     };
 
@@ -329,8 +331,8 @@ function AppContent() {
 
   return (
     <div
-      className="flex bg-[#09090b] overflow-hidden text-zinc-100 fixed inset-0 w-full"
-      style={{ height: viewportHeight }}
+      className="flex bg-[#09090b] overflow-hidden text-zinc-100 fixed left-0 right-0 w-full"
+      style={{ height: viewportHeight, top: viewportTop }}
     >
       {/* Mobile overlay */}
       {sidebarOpen && (
@@ -364,7 +366,7 @@ function AppContent() {
       {/* Main content */}
       <div className="flex flex-col flex-1 min-w-0 bg-[#09090b]">
         {/* Mobile header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800/80 bg-[#0c0c10] lg:hidden">
+        <div className="flex items-center justify-between px-4 pb-3 pt-safe border-b border-zinc-800/80 bg-[#0c0c10] lg:hidden flex-shrink-0">
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}

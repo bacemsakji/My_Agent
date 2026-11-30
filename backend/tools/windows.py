@@ -312,3 +312,75 @@ def _fmt_bytes(size: int) -> str:
             return f"{size:.1f} {unit}"
         size /= 1024
     return f"{size:.1f} TB"
+
+
+def _find_windows_by_title(title: str) -> List[tuple]:
+    """Return list of (hwnd, window_title) matching title (case-insensitive)."""
+    if not WIN32_AVAILABLE:
+        return []
+    matches = []
+    target = title.lower().strip()
+
+    def _enum_cb(hwnd, _):
+        if win32gui.IsWindowVisible(hwnd):
+            w_title = win32gui.GetWindowText(hwnd)
+            if w_title and target in w_title.lower():
+                matches.append((hwnd, w_title))
+
+    win32gui.EnumWindows(_enum_cb, None)
+    return matches
+
+
+async def minimize_window(title: str) -> Dict[str, Any]:
+    """Minimize an open window whose title contains the given text."""
+    if not WIN32_AVAILABLE:
+        return {"success": False, "error": "pywin32 not available"}
+    try:
+        matches = _find_windows_by_title(title)
+        if not matches:
+            return {"success": False, "error": f"No visible window found matching '{title}'"}
+        minimized = []
+        for hwnd, w_title in matches:
+            win32gui.ShowWindow(hwnd, win32con.SW_MINIMIZE)
+            minimized.append(w_title)
+        return {"success": True, "message": f"Minimized: {', '.join(minimized)}", "windows": minimized}
+    except Exception as e:
+        logger.exception("minimize_window failed")
+        return {"success": False, "error": str(e)}
+
+
+async def minimize_all_windows() -> Dict[str, Any]:
+    """Minimize all open windows and show the desktop."""
+    try:
+        subprocess.run(
+            ["powershell", "-NoProfile", "-Command", "(New-Object -ComObject Shell.Application).MinimizeAll()"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return {"success": True, "message": "Minimized all windows and showed desktop"}
+    except Exception as e:
+        logger.exception("minimize_all_windows failed")
+        return {"success": False, "error": str(e)}
+
+
+async def restore_window(title: str) -> Dict[str, Any]:
+    """Restore/open a minimized window and bring it to the foreground."""
+    if not WIN32_AVAILABLE:
+        return {"success": False, "error": "pywin32 not available"}
+    try:
+        matches = _find_windows_by_title(title)
+        if not matches:
+            return {"success": False, "error": f"No window found matching '{title}'"}
+        restored = []
+        for hwnd, w_title in matches:
+            win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)
+            try:
+                win32gui.SetForegroundWindow(hwnd)
+            except Exception:
+                pass
+            restored.append(w_title)
+        return {"success": True, "message": f"Restored: {', '.join(restored)}", "windows": restored}
+    except Exception as e:
+        logger.exception("restore_window failed")
+        return {"success": False, "error": str(e)}
