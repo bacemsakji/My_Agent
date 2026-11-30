@@ -164,3 +164,45 @@ async def run_python_script(script_path: str, args: str = "") -> Dict[str, Any]:
         return {"success": False, "error": str(e)}
     except Exception as e:
         return {"success": False, "error": str(e)}
+
+
+async def open_terminal(directory: Optional[str] = None, command: Optional[str] = None) -> Dict[str, Any]:
+    """Open a visible terminal window in a directory and optionally run a command."""
+    try:
+        cwd = str(resolve_safe_path(directory)) if directory else str(Path.home())
+        if not Path(cwd).is_dir():
+            return {"success": False, "error": f"Directory not found: {cwd}"}
+
+        if command:
+            is_safe, reason = is_command_safe(command)
+            if not is_safe:
+                return {"success": False, "error": f"Command blocked: {reason}"}
+            # Normalize && to ; for Windows PowerShell
+            ps_cmd = command.replace(" && ", " ; ")
+            subprocess.Popen(
+                ["powershell.exe", "-NoExit", "-Command", ps_cmd],
+                cwd=cwd,
+                creationflags=subprocess.CREATE_NEW_CONSOLE,
+            )
+            return {
+                "success": True,
+                "message": f"Opened terminal in '{cwd}' and running: {command}",
+                "directory": cwd,
+                "command": command,
+            }
+        else:
+            subprocess.Popen(
+                ["powershell.exe", "-NoExit"],
+                cwd=cwd,
+                creationflags=subprocess.CREATE_NEW_CONSOLE,
+            )
+            return {
+                "success": True,
+                "message": f"Opened terminal in '{cwd}'",
+                "directory": cwd,
+            }
+    except PathSecurityError as e:
+        return {"success": False, "error": str(e)}
+    except Exception as e:
+        logger.exception("open_terminal failed")
+        return {"success": False, "error": str(e)}

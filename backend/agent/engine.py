@@ -38,7 +38,7 @@ def _register_all_tools():
         get_active_window, take_screenshot, get_system_info,
         minimize_window, minimize_all_windows, restore_window,
     )
-    from tools.terminal import execute_command, run_python_script
+    from tools.terminal import execute_command, run_python_script, open_terminal
     from tools.desktop import (
         mouse_move, mouse_click, keyboard_type, keyboard_hotkey,
         scroll, switch_window, get_desktop_info, emergency_stop,
@@ -67,6 +67,7 @@ def _register_all_tools():
 
     register_tool("execute_command", execute_command)
     register_tool("run_python_script", run_python_script)
+    register_tool("open_terminal", open_terminal)
 
     register_tool("mouse_move", mouse_move)
     register_tool("mouse_click", mouse_click)

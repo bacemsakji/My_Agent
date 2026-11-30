@@ -315,17 +315,27 @@ def _fmt_bytes(size: int) -> str:
 
 
 def _find_windows_by_title(title: str) -> List[tuple]:
-    """Return list of (hwnd, window_title) matching title (case-insensitive)."""
+    """Return list of (hwnd, window_title) matching title or process name (case-insensitive)."""
     if not WIN32_AVAILABLE:
         return []
     matches = []
     target = title.lower().strip()
 
     def _enum_cb(hwnd, _):
-        if win32gui.IsWindowVisible(hwnd):
+        if win32gui.IsWindowVisible(hwnd) or win32gui.IsIconic(hwnd):
             w_title = win32gui.GetWindowText(hwnd)
-            if w_title and target in w_title.lower():
+            if not w_title:
+                return
+            if target in w_title.lower():
                 matches.append((hwnd, w_title))
+                return
+            try:
+                _, pid = win32process.GetWindowThreadProcessId(hwnd)
+                proc_name = psutil.Process(pid).name().lower()
+                if target in proc_name or proc_name.replace(".exe", "") in target:
+                    matches.append((hwnd, w_title))
+            except Exception:
+                pass
 
     win32gui.EnumWindows(_enum_cb, None)
     return matches

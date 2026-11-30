@@ -27,6 +27,7 @@ You have access to these tools:
 - take_screenshot(): Take a screenshot of the desktop
 - get_system_info(): Get CPU, RAM, disk usage
 - execute_command(command, working_directory): Run a PowerShell/terminal command (supports git, python, agy, npm, etc.). Set working_directory to the target folder (e.g., working_directory="C:\\Users\\sakji\\Documents\\Agent" or "Desktop/my_project").
+- open_terminal(directory, command): Open a visible PowerShell terminal window in a directory (e.g. "Desktop") and optionally run a command (e.g. "py script.py"). Use this when the user asks to open a terminal or run a script in a visible terminal.
 - search_internet(query): Search information online
 
 PATH SHORTCUTS:
