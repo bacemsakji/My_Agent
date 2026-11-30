@@ -35,7 +35,28 @@ function AppContent() {
   const [messages, setMessages] = useState<UIMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const [emergencyActive, setEmergencyActive] = useState(false);
+  const [viewportHeight, setViewportHeight] = useState<string>('100dvh');
   const stopRef = useRef(false);
+
+  // Handle iOS virtual keyboard resize
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+
+    const handleResize = () => {
+      setViewportHeight(`${vv.height}px`);
+      window.scrollTo(0, 0);
+    };
+
+    vv.addEventListener('resize', handleResize);
+    vv.addEventListener('scroll', handleResize);
+    handleResize();
+
+    return () => {
+      vv.removeEventListener('resize', handleResize);
+      vv.removeEventListener('scroll', handleResize);
+    };
+  }, []);
 
   const { connected, sendMessage, setCurrentConvId } = useWebSocketChat(isAuthenticated);
 
@@ -307,7 +328,10 @@ function AppContent() {
   }
 
   return (
-    <div className="flex h-screen bg-[#09090b] overflow-hidden text-zinc-100">
+    <div
+      className="flex bg-[#09090b] overflow-hidden text-zinc-100 fixed inset-0 w-full"
+      style={{ height: viewportHeight }}
+    >
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div

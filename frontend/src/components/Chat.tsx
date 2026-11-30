@@ -283,7 +283,7 @@ export default function Chat({ messages, isStreaming, onSend, onStop, onScreensh
       </div>
 
       {/* Floating dock input area */}
-      <div className="p-3 sm:p-4 pb-safe bg-gradient-to-t from-[#09090b] via-[#09090b]/95 to-transparent">
+      <div className="flex-shrink-0 p-3 sm:p-4 pb-safe bg-gradient-to-t from-[#09090b] via-[#09090b]/95 to-transparent">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-end gap-2 bg-zinc-900/90 border border-zinc-750/70 rounded-2xl p-2 shadow-2xl focus-within:border-indigo-500/70 focus-within:ring-2 focus-within:ring-indigo-500/20 backdrop-blur-md transition-all">
             {/* Screenshot action */}
@@ -302,9 +302,14 @@ export default function Chat({ messages, isStreaming, onSend, onStop, onScreensh
               value={input}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
+              onFocus={() => {
+                setTimeout(() => {
+                  bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+              }}
               placeholder="Message SAKJI AI..."
               rows={1}
-              className="flex-1 bg-transparent resize-none text-zinc-100 placeholder-zinc-500 focus:outline-none py-1.5 px-1.5 max-h-40 text-sm leading-relaxed"
+              className="flex-1 min-w-0 bg-transparent resize-none text-zinc-100 placeholder-zinc-500 focus:outline-none py-1.5 px-1.5 max-h-36 text-base sm:text-sm leading-relaxed"
               disabled={isStreaming}
             />
 
